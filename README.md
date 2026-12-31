@@ -4,5 +4,5 @@
 This is a work in progress C framework, mainly coded in Vulkan 1.3 (Maybe OpenGL ES too)
 
 Things Clankin-Station aims to do:
-* Easier integration in Android by set Java code.
-* Make it easier to optimize in UI development
+* Easier integration in Android by JNI wrapper.
+* Make it easier to optimize in UI development through predictable layouts.
