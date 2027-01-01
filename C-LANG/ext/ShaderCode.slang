@@ -7,17 +7,31 @@ struct VertexInput {
 	uint inBindID;
 };
 
-/*struct BindedBuffer {
+struct InteractiveIdBuffer {
 	float4 pos_scale;
 	float4 uv_rect;
 	float4 color;
-};*/
+	float2 roundRadius;
+	uint texture;
+	uint flags;
+	uint frameId;
+};
+
+struct FrameIdBuffer {
+	float4 pos_scale;
+	float4 uv_rect;
+	float4 backgroundColor;
+	float2 roundRadius;
+	uint flags;
+};
 
 [[vk::binding(0, 0)]] Sampler2D SharedSampler;
 
 [[vk::binding(1, 0)]] Texture2D textures[];
 
-// [[vk::binding(2, 0)]] StructuredBuffer<BindedBuffer> sb;
+[[vk::binding(2, 0)]] StructuredBuffer<InteractiveIdBuffer> IIB;
+
+[[vk::binding(3, 0)]] StructuredBuffer<FrameIdBuffer> FIB;
 
 struct VertexOutput {
 	float4 pos : SV_POSITION;
@@ -28,6 +42,7 @@ struct VertexOutput {
 
 [shader("vertex")]
 VertexOutput vertMain(VertexInput input) {
+
 	VertexOutput output;
 	output.pos = float4(input.inPosition, 0.0, 1.0);
 	output.BindID = input.inBindID;
