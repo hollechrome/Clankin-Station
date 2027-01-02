@@ -37,7 +37,7 @@ struct FrameIdBuffer {
 
 struct VertexOutput {
 	float4 pos : SV_POSITION;
-	float2 fragTexCoord;
+	float2 fragTexCoord : TEXCOORD0;
 	nointerpolation uint BindID;
 };
 
