@@ -41,7 +41,7 @@ struct VertexOutput {
 	nointerpolation uint BindID;
 };
 
-float getCornerD(uint interactId, float2 p, float2 r) {
+float getCornerD(uint interactId, float2 p, float4 r) {
 	float finalResult;
 	
 	if (IIB[interactId].flags & CLS_CURVE) {
@@ -74,7 +74,12 @@ float4 fragMain(VertexOutput vertIn) : SV_Target
 
 	float4 finalColor;
 
-	
+	float d = getCornerD(InteractId, vertIn.fragTexCoord, IIB[InteractId].roundRadius);
+	float cornerAlpha = 1.0 - smoothstep(-0.5, 0.5, d);
+	if (cornerAlpha <= 0.0)
+		discard;
+
+	finalColor = float4(IIB[InteractId].color.rgb, IIB[InteractId].color.a * cornerAlpha);
 	
 	return finalColor; 
 }
