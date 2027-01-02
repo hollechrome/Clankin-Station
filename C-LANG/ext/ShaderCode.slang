@@ -1,8 +1,10 @@
 // Shader Module for 2D ui
 
+#define CLS_CURVE 0x00000001
+#define CLS_
+
 struct VertexInput {
 	float2 inPosition;
-	float4 inColor;
 	float2 inTexCoord;
 	uint inBindID;
 };
@@ -35,18 +37,26 @@ struct FrameIdBuffer {
 
 struct VertexOutput {
 	float4 pos : SV_POSITION;
-	float4 color;
 	float2 fragTexCoord;
 	nointerpolation uint BindID;
 };
 
+float getCornerD(uint interactId) {
+	float finalResult;
+	if (IIB[interactId].flags & CLS_CURVE) {
+		
+	} else {
+		finalResult = 0;
+	}
+
+	return finalResult;
+}
+
 [shader("vertex")]
 VertexOutput vertMain(VertexInput input) {
-
 	VertexOutput output;
 	output.pos = float4(input.inPosition, 0.0, 1.0);
 	output.BindID = input.inBindID;
-	output.color = input.inColor;
 	output.fragTexCoord = input.inTexCoord;
 	return output;
 }
@@ -54,6 +64,9 @@ VertexOutput vertMain(VertexInput input) {
 [shader("fragment")]
 float4 fragMain(VertexOutput vertIn) : SV_Target
 {	
+	uint InteractId = vertIn.BindID;
+	uint frameId = IIB[InteractId].frameId;
+
 	return float4(textures[vertIn.BindID].Sample(SharedSampler, vertIn.fragTexCoord)); 
 }
 
