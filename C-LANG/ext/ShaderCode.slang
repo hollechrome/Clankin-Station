@@ -43,15 +43,22 @@ struct VertexOutput {
 
 float getCornerD(uint interactId, float2 p, float4 r) {
 	float finalResult;
+
+	uint flags = IIB[interactId].flags;
+
+	uint isBothOrNone = ((flags & CLS_CURVE) && (flags & CLS_CHAMFER)) || ((flags ~ CLS_CURVE) && (flags ~ CLS_CHAMFER));
+
+	if (isBothOrNone) {
+		finalResult = 0;
+		return finalResult;
+	}
 	
-	if (IIB[interactId].flags & CLS_CURVE) {
+	if (flags & CLS_CURVE) {
 		r.xy = (p.x>0.0) ? r.xy : r.zw;
 		r.x = (p.y>0.0) ? r.x : r.y;
 		float2 b = float2(abs(IIB[interactId].uv_rect.x - IIB[interactId].uv_rect.y), abs(IIB[interactId].uv_rect.z - IIB[interactId].uv_rect.w)) - r;
 		float2 q = abs(p) - b + r.x;
 		finalResult = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r.x;
-	} else {
-		finalResult = 0;
 	}
 	
 	return finalResult;
