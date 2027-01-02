@@ -1,7 +1,7 @@
 // Shader Module for 2D ui
 
-#define CLS_CURVE 0x00000001
-#define CLS_
+#define CLS_CURVE   0x00000001
+#define CLS_CHAMFER 0x00000002
 
 struct VertexInput {
 	float2 inPosition;
@@ -11,9 +11,9 @@ struct VertexInput {
 
 struct InteractiveIdBuffer {
 	float4 pos_scale;
-	float4 uv_rect;
 	float4 color;
-	float2 roundRadius;
+	float4 roundRadius;
+	float2 uv_size;
 	uint texture;
 	uint flags;
 	uint frameId;
@@ -22,8 +22,8 @@ struct InteractiveIdBuffer {
 struct FrameIdBuffer {
 	float4 pos_scale;
 	float4 uv_rect;
+	float4 roundRadius;
 	float4 backgroundColor;
-	float2 roundRadius;
 	uint flags;
 };
 
@@ -44,7 +44,7 @@ struct VertexOutput {
 float getCornerD(uint interactId) {
 	float finalResult;
 	if (IIB[interactId].flags & CLS_CURVE) {
-		
+		finalResult = length(max(abs(p)-b
 	} else {
 		finalResult = 0;
 	}
@@ -67,6 +67,10 @@ float4 fragMain(VertexOutput vertIn) : SV_Target
 	uint InteractId = vertIn.BindID;
 	uint frameId = IIB[InteractId].frameId;
 
-	return float4(textures[vertIn.BindID].Sample(SharedSampler, vertIn.fragTexCoord)); 
+	float4 finalColor;
+
+	
+	
+	return finalColor; 
 }
 
