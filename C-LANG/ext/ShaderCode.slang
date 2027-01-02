@@ -13,7 +13,7 @@ struct InteractiveIdBuffer {
 	float4 pos_scale;
 	float4 color;
 	float4 roundRadius;
-	float2 uv_size;
+	float4 uv_rect;
 	uint texture;
 	uint flags;
 	uint frameId;
@@ -41,14 +41,19 @@ struct VertexOutput {
 	nointerpolation uint BindID;
 };
 
-float getCornerD(uint interactId) {
+float getCornerD(uint interactId, float2 p, float2 r) {
 	float finalResult;
+	
 	if (IIB[interactId].flags & CLS_CURVE) {
-		finalResult = length(max(abs(p)-b
+		r.xy = (p.x>0.0) ? r.xy : r.zw;
+		r.x = (p.y>0.0) ? r.x : r.y;
+		float2 b = float2(abs(IIB[interactId].uv_rect.x - IIB[interactId].uv_rect.y), abs(IIB[interactId].uv_rect.z - IIB[interactId].uv_rect.w)) - r;
+		float2 q = abs(p) - b + r.x;
+		finalResult = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r.x;
 	} else {
 		finalResult = 0;
 	}
-
+	
 	return finalResult;
 }
 
